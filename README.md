@@ -238,16 +238,6 @@ net growth = (end customers - Customers at Start) / (Customers at Start) * 100
 revenue impact = Customers Churned * ARPU ($ / mo)
 ```
 
-#### SaaS magic number calculator: quarterly sales efficiency
-
-This formula calculates magic number. Inputs: Net New ARR (last quarter) ($), Sales & Marketing Spend (last quarter) ($).
-
-**Calculation steps:** Calculate magic as (Net New ARR (last quarter) ($)) / (Sales & Marketing Spend (last quarter) ($)).
-
-```text
-magic = (Net New ARR (last quarter) ($)) / (Sales & Marketing Spend (last quarter) ($))
-```
-
 #### SaaS MRR calculator
 
 This formula calculates MRR. Inputs: Number of Customers, Average Revenue Per User ($/mo), Annual Plan Discount (%).
