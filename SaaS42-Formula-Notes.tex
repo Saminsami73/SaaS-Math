@@ -1,0 +1,1533 @@
+\documentclass[11pt,a4paper,oneside,openany]{memoir}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlrmarginsandblock{1.8cm}{1.8cm}{*}
+\setulmarginsandblock{2.2cm}{2.2cm}{*}
+\checkandfixthelayout
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\definecolor{NotePrimary}{gray}{0.18}
+\definecolor{NoteSecondary}{gray}{0.38}
+\setsecheadstyle{\Large\bfseries\color{NotePrimary}}
+\setsubsecheadstyle{\large\bfseries\color{NotePrimary}}
+\setsecnumdepth{subsection}
+\setcounter{tocdepth}{1}
+\setlist[enumerate]{nosep,leftmargin=1.6em,label=\arabic*.}
+\newsavebox{\FormulaBox}
+\newcommand{\DisplayFormula}[1]{%
+  \par\smallskip\noindent\begingroup
+  \setbox\FormulaBox=\hbox{$\displaystyle #1$}%
+  \ifdim\wd\FormulaBox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\FormulaBox}}%
+  \else
+    \usebox{\FormulaBox}%
+  \fi
+  \endgroup\par\smallskip
+}
+\hypersetup{
+  pdftitle={SaaS formulas: a practical reference},
+  pdfauthor={Samin Yasar Al Sami, also known as Samin Sami},
+  pdfsubject={A self-contained reference to SaaS metrics and calculations},
+  pdfkeywords={SaaS formulas, MRR, ARR, CAC, LTV, churn, retention, conversion, pricing, SaaS metrics}
+}
+\begin{document}
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2.3cm}
+\begin{center}
+{\color{NotePrimary}\rule{0.88\textwidth}{2pt}\par}
+\vspace{1.4cm}
+{\Huge\bfseries\color{NotePrimary} SaaS 42\par}
+\vspace{0.45cm}
+{\LARGE SaaS formulas: a practical reference\par}
+\vspace{0.6cm}
+{\large Plain-language calculations for SaaS metrics, pricing, growth, and operations\par}
+\vspace{1.8cm}
+{\color{NoteSecondary}\rule{0.55\textwidth}{1pt}\par}
+\vspace{1.4cm}
+{\Large Samin Yasar Al Sami\par}
+{\large also known as Samin Sami\par}
+\vspace{0.8cm}
+\url{https://saminsami.tech}\par
+\url{samin.sami@10x.ai}\par
+\vfill
+{\color{NotePrimary}\rule{0.88\textwidth}{2pt}\par}
+\end{center}
+\end{titlingpage}
+\frontmatter
+\tableofcontents
+\mainmatter
+\chapter{How to use this reference}
+This reference turns common SaaS calculations into written steps. Each entry names the information needed, then works through the calculation in order.
+
+Keep the units and time period consistent. Compare monthly revenue with monthly costs, and use the same customer group and date range throughout a retention calculation.
+
+Some calculations use fixed weights or multipliers. These are parts of the calculation, not universal targets. A result describes the values entered; by itself, it does not show whether a business is performing well.
+
+\section{Worked example: API uptime}
+A thirty-day month contains 43,200 minutes. With 60 minutes of downtime, uptime is $(43{,}200 - 60) \div 43{,}200 \times 100 \approx 99.861\%$.
+
+\chapter{SaaS formulas and calculations}
+Each entry lists its inputs, shows the formula, and explains how to use it. When a calculation refers to an earlier result, use the value already worked out.
+
+\section{SaaS metrics and unit economics}
+
+\subsection*{SaaS annual contract value calculator using monthly price in dollars and annual discount as a percent}
+This calculation works out annual contract value. Inputs: monthly price in dollars, annual discount as a percent, implementation fee in dollars, customer count.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{annual\ price} = \text{Monthly\ Price\ (\$)} \times 12 \times \bigl(1 -\frac{\text{Annual\ Discount\ (\%)}}{100}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ACV} = \text{annual\ price} + \text{Implementation\ Fee\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ARR} = \text{annual\ price} \times \text{Customer\ Count}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find annual price, use monthly price in dollars $\times 12 \times (1 -$ annual discount as a percent $\div 100)$.
+\item To find ACV, use annual price $+$ implementation fee in dollars.
+\item To find ARR, use annual price $\times$ customer count.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS annual contract value calculator using total annual contract revenue in dollars and number of contracts}
+This calculation works out annual contract value. Inputs: total annual contract revenue in dollars, number of contracts.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ACV} = \frac{\text{Total\ Annual\ Contract\ Revenue\ (\$)}}{\text{Number\ of\ Contracts}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find ACV, use total annual contract revenue in dollars $\div$ number of contracts.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS ARR calculator for ARR from monthly recurring revenue}
+This calculation works out ARR. Inputs: monthly recurring revenue MRR in dollars, growth rate as a percent per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ARR} = \text{Monthly\ Recurring\ Revenue\ (MRR)\ (\$)} \times 12\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{projected} = \text{Monthly\ Recurring\ Revenue\ (MRR)\ (\$)} \times {1 +\frac{\text{Growth\ Rate\ (\%/mo)}}{100}}^{12}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{projected\ arr} = \text{projected} \times 12\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find ARR, use monthly recurring revenue MRR in dollars $\times 12$.
+\item To find projected value, use monthly recurring revenue MRR in dollars $\times (1 +$ growth rate as a percent per month $\div 100)^{12}$.
+\item To find projected ARR, use projected value $\times 12$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS burn multiple calculator}
+This calculation works out SaaS burn multiple. Inputs: monthly net burn in dollars, net new ARR this month in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{burn\ multiple} = \frac{\text{Monthly\ Net\ Burn\ (\$)}}{\text{Net\ New\ ARR\ This\ Month\ (\$)}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find burn multiple, use monthly net burn in dollars $\div$ net new ARR this month in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{CAC breakdown}
+This calculation gives total CAC. Inputs: monthly marketing budget in dollars, new customers per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{total\ cac} = \frac{\text{Monthly\ Marketing\ Budget\ (\$)}}{\text{New\ Customers/Month}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find total CAC, use monthly marketing budget in dollars $\div$ new customers per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Customer acquisition cost calculator}
+This calculation works out customer acquisition cost. Inputs: total marketing spend per month, total sales spend per month, new customers acquired per month, average customer LTV in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{CAC} = \frac{\begin{gathered}\text{Total\ Marketing\ Spend\ (monthly)} +\text{Total\ Sales\ Spend\ (monthly)}\end{gathered}}{\text{New\ Customers\ Acquired\ (monthly)}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ratio} = \frac{\text{Average\ Customer\ LTV\ (\$)}}{\text{CAC}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find CAC, use $($total marketing spend per month $+$ total sales spend per month$) \div$ new customers acquired per month.
+\item To find ratio, use average customer LTV in dollars $\div$ CAC.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS CAC payback calculator}
+This calculation works out CAC payback. Inputs: customer acquisition cost in dollars, monthly revenue per customer in dollars, gross margin as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{gross\ profit} = \text{Monthly\ Revenue\ Per\ Customer\ (\$)} \times \frac{\text{Gross\ Margin\ (\%)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{payback} =\begin{cases}\frac{\text{Customer\ Acquisition\ Cost\ (\$)}}{\text{gross\ profit}} & \text{if }\text{gross\ profit} > 0\\0 & \text{otherwise}\end{cases}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find gross profit, use monthly revenue per customer in dollars $\times$ gross margin as a percent $\div 100$.
+\item If gross profit $> 0$, use payback $=$ customer acquisition cost in dollars $\div$ gross profit; otherwise, use $0$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer lifetime value calculator}
+This calculation works out customer lifetime value. Inputs: average revenue per user in dollars per month, gross margin as a percent, monthly churn rate as a percent, customer acquisition cost in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{CLV} = \frac{\begin{gathered}\text{Average\ Revenue\ Per\ User\ (\$/mo)} \times \frac{\text{Gross\ Margin\ (\%)}}{100}\end{gathered}}{\frac{\text{Monthly\ Churn\ Rate\ (\%)}}{100}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{LTV:CAC} = \frac{\text{CLV}}{\text{Customer\ Acquisition\ Cost\ (\$)}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{months} = \frac{1}{\frac{\text{Monthly\ Churn\ Rate\ (\%)}}{100}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find CLV, use average revenue per user in dollars per month $\times$ gross margin as a percent $\div 100 \div ($monthly churn rate as a percent $\div 100)$.
+\item To find LTV:CAC, use CLV $\div$ customer acquisition cost in dollars.
+\item To find months, use $1 \div ($monthly churn rate as a percent $\div 100)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer success health calculator}
+This calculation works out customer success health. Inputs: total customers, customers at risk, CS team size, net revenue retention as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{customers\ per\ cs} = \operatorname{round}\bigl(\frac{\text{Total\ Customers}}{\text{CS\ Team\ Size}}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{risk\ pct} = \frac{\text{Customers\ at\ Risk}}{\text{Total\ Customers}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{nrr\ score} = \min\bigl(40, \frac{\text{Net\ Revenue\ Retention\ (\%)}}{120} \times 40\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{risk\ score} = \max\bigl(0, 30 - \text{risk\ pct}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{coverage\ score} = \min\bigl(30, \frac{50}{\text{customers\ per\ cs}} \times 30\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{cs\ score} = \text{nrr\ score} + \text{risk\ score} + \text{coverage\ score}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find customers per CS, use $\operatorname{round}($total customers $\div$ CS team size$)$.
+\item To find risk percent, use customers at risk $\div$ total customers $\times 100$.
+\item To find NRR score, use $\min(40$, net revenue retention as a percent $\div 120 \times 40)$.
+\item To find risk score, use $\max(0, 30 -$ risk percent$)$.
+\item To find coverage score, use $\min(30, 50 \div$ customers per CS $\times 30)$.
+\item To find CS score, use NRR score $+$ risk score $+$ coverage score.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS dollar retention calculator}
+This calculation works out dollar retention. Inputs: starting MRR in dollars, expansion MRR in dollars, contraction MRR in dollars, churned MRR in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ndr} = \begin{cases}\frac{\begin{gathered}\text{Starting\ MRR\ (\$)} +\text{Expansion\ MRR\ (\$)} -\text{Contraction\ MRR\ (\$)} -\text{Churned\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100 & \begin{gathered}\text{if Starting MRR} \text{(\$) > 0}\end{gathered}\\0 & \text{otherwise}\end{cases}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item If starting MRR in dollars $> 0$, use NDR $= ($starting MRR in dollars $+$ expansion MRR in dollars $-$ contraction MRR in dollars $-$ churned MRR in dollars$) \div$ starting MRR in dollars $\times 100$; otherwise, use $0$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS dunning recovery rate calculator for recovered and lost revenue}
+This calculation works out dunning recovery rate. Inputs: failed payments, recovered via dunning, average payment value in dollars, dunning emails sent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{recovery\ rate} = \frac{\text{Recovered\ via\ Dunning}}{\text{Failed\ Payments}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ recovered} = \text{Recovered\ via\ Dunning} \times \text{Avg\ Payment\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ lost} = (\text{Failed\ Payments} -\text{Recovered\ via\ Dunning}) \times \text{Avg\ Payment\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{email\ rate} = \frac{\text{Recovered\ via\ Dunning}}{\text{Dunning\ Emails\ Sent}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find recovery rate, use recovered via dunning $\div$ failed payments $\times 100$.
+\item To find revenue recovered, use recovered via dunning $\times$ average payment value in dollars.
+\item To find revenue lost, use $($failed payments $-$ recovered via dunning$) \times$ average payment value in dollars.
+\item To find email rate, use recovered via dunning $\div$ dunning emails sent $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS expansion revenue calculator}
+This calculation works out expansion revenue. Inputs: current customers, current ARPU in dollars per month, upsell conversion rate as a percent, upsell value dollars per month per customer.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{expansion} = \text{Current\ Customers} \times \frac{\text{Upsell\ Conversion\ Rate\ (\%)}}{100} \times \text{Upsell\ Value\ (\$/mo\ per\ customer)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{new\ arpu} = \text{Current\ ARPU\ (\$/mo)} + \frac{\text{expansion}}{\text{Current\ Customers}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find expansion, use current customers $\times$ upsell conversion rate as a percent $\div 100 \times$ upsell value dollars per month per customer.
+\item To find new ARPU, use current ARPU in dollars per month $+$ expansion $\div$ current customers.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS freemium conversion funnel}
+This calculation gives trial starters. Inputs: free users per month, trial starters percent of free, trial to paid conversion as a percent, average paid plan in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{trial\ starters} = \text{Free\ Users\ (monthly)} \times \text{Trial\ Starters\ (\%\ of\ free)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{paid\ users} = \text{trial\ starters} \times \text{Trial-to-Paid\ Conversion\ (\%)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{overall\ conv} = \frac{\text{paid\ users}}{\text{Free\ Users\ (monthly)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{new\ mrr} = \text{paid\ users} \times \text{Average\ Paid\ Plan\ (\$/month)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find trial starters, use free users per month $\times$ trial starters percent of free.
+\item To find paid users, use trial starters $\times$ trial to paid conversion as a percent.
+\item To find overall conv, use paid users $\div$ free users per month $\times 100$.
+\item To find new MRR, use paid users $\times$ average paid plan in dollars per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS gross dollar retention calculator}
+This calculation works out gross dollar retention. Inputs: revenue at start in dollars, revenue lost to churn in dollars, revenue lost to downgrades in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{gdr} = \frac{\begin{gathered}\text{Revenue\ at\ Start\ (\$)} -\text{Revenue\ Lost\ to\ Churn\ (\$)} -\text{Revenue\ Lost\ to\ Downgrades\ (\$)}\end{gathered}}{\text{Revenue\ at\ Start\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find gdr, use $($revenue at start in dollars $-$ revenue lost to churn in dollars $-$ revenue lost to downgrades in dollars$) \div$ revenue at start in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Landing page ROI calculator}
+This calculation works out landing page ROI. Inputs: landing page cost in dollars, monthly visitors, conversion rate as a percent, customer value in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{monthly\ conversions} = \operatorname{round}\bigl(\text{Monthly\ Visitors} \times \text{Conversion\ Rate\ (\%)}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ revenue} = \text{monthly\ conversions} \times \text{Customer\ Value\ (\$/mo)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ roi} = \operatorname{round}\bigl(\frac{\begin{gathered}\text{monthly\ revenue} -\text{Landing\ Page\ Cost\ (\$)}\end{gathered}}{\text{Landing\ Page\ Cost\ (\$)}} \times 100\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{payback} = \frac{\text{Landing\ Page\ Cost\ (\$)}}{\text{monthly\ revenue}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{year\ revenue} = \text{monthly\ revenue} \times 12 - \text{Landing\ Page\ Cost\ (\$)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find monthly conversions, use $\operatorname{round}($monthly visitors $\times$ conversion rate as a percent$)$.
+\item To find monthly revenue, use monthly conversions $\times$ customer value in dollars per month.
+\item To find monthly ROI, use $\operatorname{round}(($monthly revenue $-$ landing page cost in dollars$) \div$ landing page cost in dollars $\times 100)$.
+\item To find payback, use landing page cost in dollars $\div$ monthly revenue.
+\item To find year revenue, use monthly revenue $\times 12 -$ landing page cost in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS logo churn calculator for churn and customer growth}
+This calculation works out logo churn. Inputs: customers at start, customers churned, new customers added, ARPU in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{churn\ rate} = \frac{\text{Customers\ Churned}}{\text{Customers\ at\ Start}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{end\ customers} = \text{Customers\ at\ Start} - \text{Customers\ Churned} + \text{New\ Customers\ Added}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{net\ growth} = \frac{\begin{gathered}\text{end\ customers} - \text{Customers\ at\ Start}\end{gathered}}{\text{Customers\ at\ Start}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ impact} = \text{Customers\ Churned} \times \text{ARPU\ (\$/mo)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find churn rate, use customers churned $\div$ customers at start $\times 100$.
+\item To find end customers, use customers at start $-$ customers churned $+$ new customers added.
+\item To find net growth, use $($end customers $-$ customers at start$) \div$ customers at start $\times 100$.
+\item To find revenue impact, use customers churned $\times$ ARPU in dollars per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS magic number calculator for quarterly sales efficiency}
+This calculation works out magic number. Inputs: net new ARR from last quarter in dollars, sales and marketing spend from last quarter in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{magic} = \frac{\text{Net\ New\ ARR\ (last\ quarter)\ (\$)}}{\text{Sales\ \&\ Marketing\ Spend\ (last\ quarter)\ (\$)}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find magic, use net new ARR from last quarter in dollars $\div$ sales and marketing spend from last quarter in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS MRR calculator}
+This calculation works out MRR. Inputs: number of customers, average revenue per user in dollars per month, annual plan discount as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{MRR} = \text{Number\ of\ Customers} \times \text{Average\ Revenue\ Per\ User\ (\$/mo)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual} = \text{MRR} \times 12\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find MRR, use number of customers $\times$ average revenue per user in dollars per month.
+\item To find annual, use MRR $\times 12$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS MRR from customers calculator}
+This calculation works out MRR from customers. Inputs: number of customers, average revenue per customer in dollars per month, annual vs monthly split percent annual.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{MRR} = \text{Number\ of\ Customers} \times \text{Avg\ Revenue\ Per\ Customer\ (\$/mo)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ARR} = \text{MRR} \times 12\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual\ mrr} = \text{MRR} \times \frac{\text{Annual\ vs\ Monthly\ Split\ (\%\ annual)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ mrr} = \text{MRR} \times \bigl(1 - \frac{\text{Annual\ vs\ Monthly\ Split\ (\%\ annual)}}{100}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find MRR, use number of customers $\times$ average revenue per customer in dollars per month.
+\item To find ARR, use MRR $\times 12$.
+\item To find annual MRR, use MRR $\times$ annual vs monthly split percent annual $\div 100$.
+\item To find monthly MRR, use MRR $\times (1 -$ annual vs monthly split percent annual $\div 100)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS monthly recurring revenue growth calculator}
+This calculation works out MRR growth. Inputs: current MRR in dollars, new customers per month, ARPU in dollars, monthly churn as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{new\ mrr} = \text{New\ Customers/Month} \times \text{ARPU\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{churned\ mrr} = \text{Current\ MRR\ (\$)} \times \frac{\text{Monthly\ Churn\ (\%)}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find new MRR, use new customers per month $\times$ ARPU in dollars.
+\item To find churned MRR, use current MRR in dollars $\times$ monthly churn as a percent $\div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS net dollar retention calculator for cohort net dollar retention}
+This calculation works out net dollar retention. Inputs: starting ARR from cohort in dollars, expansion revenue in dollars, downgrade revenue in dollars, churned ARR in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ending\ arr} = \text{Starting\ ARR\ from\ Cohort\ (\$)} +\text{Expansion\ Revenue\ (\$)} -\text{Downgrade\ Revenue\ (\$)} -\text{Churned\ ARR\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ndr} = \frac{\text{ending\ arr}}{\text{Starting\ ARR\ from\ Cohort\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{expansion\ rate} = \frac{\text{Expansion\ Revenue\ (\$)}}{\text{Starting\ ARR\ from\ Cohort\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{churn\ rate} = \frac{\text{Churned\ ARR\ (\$)}}{\text{Starting\ ARR\ from\ Cohort\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find ending ARR, use starting ARR from cohort in dollars $+$ expansion revenue in dollars $-$ downgrade revenue in dollars $-$ churned ARR in dollars.
+\item To find NDR, use ending ARR $\div$ starting ARR from cohort in dollars $\times 100$.
+\item To find expansion rate, use expansion revenue in dollars $\div$ starting ARR from cohort in dollars $\times 100$.
+\item To find churn rate, use churned ARR in dollars $\div$ starting ARR from cohort in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS net dollar retention calculator for retention between two periods}
+This calculation works out net dollar retention. Inputs: revenue from cohort at start in dollars, revenue from same cohort now in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ndr} = \frac{\text{Revenue\ from\ Same\ Cohort\ Now\ (\$)}}{\text{Revenue\ from\ Cohort\ at\ Start\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find NDR, use revenue from same cohort now in dollars $\div$ revenue from cohort at start in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS net revenue retention calculator}
+This calculation works out net revenue retention. Inputs: starting MRR in dollars, churned MRR in dollars, downgrade MRR in dollars, expansion MRR in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{gross\ retention} = \frac{\begin{gathered}\text{Starting\ MRR\ (\$)} -\text{Churned\ MRR\ (\$)} -\text{Downgrade\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{net\ retention} = \frac{\begin{gathered}\text{Starting\ MRR\ (\$)} -\text{Churned\ MRR\ (\$)} -\text{Downgrade\ MRR\ (\$)} +\text{Expansion\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{expansion\ rate} = \frac{\text{Expansion\ MRR\ (\$)}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find gross retention, use $($starting MRR in dollars $-$ churned MRR in dollars $-$ downgrade MRR in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find net retention, use $($starting MRR in dollars $-$ churned MRR in dollars $-$ downgrade MRR in dollars $+$ expansion MRR in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find expansion rate, use expansion MRR in dollars $\div$ starting MRR in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS NRR calculator for net revenue retention}
+This calculation works out NRR. Inputs: starting MRR in dollars, expansion revenue in dollars, contraction revenue in dollars, churned revenue in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{NRR} = \frac{\begin{gathered}\text{Starting\ MRR\ (\$)} +\text{Expansion\ Revenue\ (\$)} -\text{Contraction\ Revenue\ (\$)} -\text{Churned\ Revenue\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{end\ mrr} = \text{Starting\ MRR\ (\$)} +\text{Expansion\ Revenue\ (\$)} -\text{Contraction\ Revenue\ (\$)} -\text{Churned\ Revenue\ (\$)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find NRR, use $($starting MRR in dollars $+$ expansion revenue in dollars $-$ contraction revenue in dollars $-$ churned revenue in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find end MRR, use starting MRR in dollars $+$ expansion revenue in dollars $-$ contraction revenue in dollars $-$ churned revenue in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS payback period calculator}
+This calculation works out payback period. Inputs: customer acquisition cost in dollars, average revenue per user in dollars per month, gross margin as a percent, monthly churn rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{monthly\ profit} = \text{Average\ Revenue\ Per\ User\ (\$/mo)} \times \frac{\text{Gross\ Margin\ (\%)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{payback} = \frac{\text{Customer\ Acquisition\ Cost\ (\$)}}{\text{monthly\ profit}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{LTV} = \frac{\text{monthly\ profit}}{\frac{\text{Monthly\ Churn\ Rate\ (\%)}}{100}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{LTV:CAC} = \frac{\text{LTV}}{\text{Customer\ Acquisition\ Cost\ (\$)}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find monthly profit, use average revenue per user in dollars per month $\times$ gross margin as a percent $\div 100$.
+\item To find payback, use customer acquisition cost in dollars $\div$ monthly profit.
+\item To find LTV, use monthly profit $\div ($monthly churn rate as a percent $\div 100)$.
+\item To find LTV:CAC, use LTV $\div$ customer acquisition cost in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS pricing tier optimizer}
+This calculation gives current revenue. Inputs: basic tier price in dollars, pro tier price in dollars, enterprise tier price in dollars, current customers.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{current\ revenue} = \text{Current\ Customers} \times 0.6 \times \text{Basic\ Tier\ Price\ (\$)} +\text{Current\ Customers} \times 0.3 \times \text{Pro\ Tier\ Price\ (\$)} +\text{Current\ Customers} \times 0.1 \times \text{Enterprise\ Tier\ Price\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{optimal\ pro} = \text{Basic\ Tier\ Price\ (\$)} \times 2.5\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{optimal\ enterprise} = \text{Basic\ Tier\ Price\ (\$)} \times 10\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{optimal\ revenue} = \text{Current\ Customers} \times 0.6 \times \text{Basic\ Tier\ Price\ (\$)} +\text{Current\ Customers} \times 0.3 \times \text{optimal\ pro} +\text{Current\ Customers} \times 0.1 \times \text{optimal\ enterprise}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find current revenue, use current customers $\times 0.6 \times$ basic tier price in dollars $+$ current customers $\times 0.3 \times$ pro tier price in dollars $+$ current customers $\times 0.1 \times$ enterprise tier price in dollars.
+\item To find optimal pro, use basic tier price in dollars $\times 2.5$.
+\item To find optimal enterprise, use basic tier price in dollars $\times 10$.
+\item To find optimal revenue, use current customers $\times 0.6 \times$ basic tier price in dollars $+$ current customers $\times 0.3 \times$ optimal pro $+$ current customers $\times 0.1 \times$ optimal enterprise.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS revenue churn calculator for gross churn, net churn, and retention}
+This calculation works out revenue churn. Inputs: starting MRR in dollars, churned MRR in dollars, downgrade MRR in dollars, expansion MRR in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{gross\ churn} = \frac{\begin{gathered}\text{Churned\ MRR\ (\$)} +\text{Downgrade\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{net\ churn} = \frac{\begin{gathered}\text{Churned\ MRR\ (\$)} +\text{Downgrade\ MRR\ (\$)} -\text{Expansion\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{NRR} = \frac{\begin{gathered}\text{Starting\ MRR\ (\$)} -\text{Churned\ MRR\ (\$)} -\text{Downgrade\ MRR\ (\$)} +\text{Expansion\ MRR\ (\$)}\end{gathered}}{\text{Starting\ MRR\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{end\ mrr} = \text{Starting\ MRR\ (\$)} -\text{Churned\ MRR\ (\$)} -\text{Downgrade\ MRR\ (\$)} +\text{Expansion\ MRR\ (\$)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find gross churn, use $($churned MRR in dollars $+$ downgrade MRR in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find net churn, use $($churned MRR in dollars $+$ downgrade MRR in dollars $-$ expansion MRR in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find NRR, use $($starting MRR in dollars $-$ churned MRR in dollars $-$ downgrade MRR in dollars $+$ expansion MRR in dollars$) \div$ starting MRR in dollars $\times 100$.
+\item To find end MRR, use starting MRR in dollars $-$ churned MRR in dollars $-$ downgrade MRR in dollars $+$ expansion MRR in dollars.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS revenue churn calculator for rate}
+This calculation works out revenue churn. Inputs: revenue at start in dollars, revenue churned in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Revenue\ Churned\ (\$)}}{\text{Revenue\ at\ Start\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use revenue churned in dollars $\div$ revenue at start in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS revenue per employee calculator}
+This calculation works out revenue per employee. Inputs: annual revenue in dollars, number of employees.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rpe} = \frac{\text{Annual\ Revenue\ (\$)}}{\text{Number\ of\ Employees}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rpe, use annual revenue in dollars $\div$ number of employees.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS revenue retention calculator}
+This calculation works out revenue retention. Inputs: starting MRR, churned MRR, expansion MRR, contraction MRR.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{net\ mrr} = \text{Starting\ MRR} - \text{Churned\ MRR} + \text{Expansion\ MRR} - \text{Contraction\ MRR}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{NRR} = \frac{\text{net\ mrr}}{\text{Starting\ MRR}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{gross\ retention} = \frac{\text{Starting\ MRR} - \text{Churned\ MRR}}{\text{Starting\ MRR}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find net MRR, use starting MRR $-$ churned MRR $+$ expansion MRR $-$ contraction MRR.
+\item To find NRR, use net MRR $\div$ starting MRR $\times 100$.
+\item To find gross retention, use $($starting MRR $-$ churned MRR$) \div$ starting MRR $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS pricing audit}
+This calculation gives ARPU. Inputs: number of customers, current pricing tier.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ARPU} =\begin{cases}\frac{\text{Number\ of\ Customers}}{\text{Current\ Pricing\ Tier}} & \text{if }\text{Current\ Pricing\ Tier} > 0\\0 & \text{otherwise}\end{cases}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item If current pricing tier $> 0$, use ARPU $=$ number of customers $\div$ current pricing tier; otherwise, use $0$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS pricing calculator for price from cost and gross margin}
+This calculation works out pricing. Inputs: monthly cost per customer in dollars, target gross margin as a percent, competitor average price in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{min\ price} = \frac{\text{Monthly\ Cost\ Per\ Customer\ (\$)}}{1 - \frac{\text{Target\ Gross\ Margin\ (\%)}}{100}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{competitor\ based} = \text{Competitor\ Average\ Price\ (\$/mo)} \times 0.9\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{recommended} = \max\bigl(\text{min\ price}, \text{competitor\ based}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find min price, use monthly cost per customer in dollars $\div (1 -$ target gross margin as a percent $\div 100)$.
+\item To find competitor based, use competitor average price in dollars per month $\times 0.9$.
+\item To find recommended, use $\max($min price, competitor based$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS sales efficiency calculator}
+This calculation works out sales efficiency. Inputs: revenue generated in dollars per month, number of sales reps, average rep cost dollars per month including overhead.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{per\ rep} = \frac{\text{Revenue\ Generated\ (\$/mo)}}{\text{Number\ of\ Sales\ Reps}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ROI} = \frac{\text{per\ rep}}{\text{Average\ Rep\ Cost\ (\$/mo\ including\ overhead)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find per rep, use revenue generated in dollars per month $\div$ number of sales reps.
+\item To find ROI, use per rep $\div$ average rep cost dollars per month including overhead $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS sales velocity calculator}
+This calculation works out sales velocity. Inputs: open opportunities, average deal size in dollars, win rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{pipeline\ value} = \text{Open\ Opportunities} \times \text{Average\ Deal\ Size\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{expected\ revenue} = \text{pipeline\ value} \times \frac{\text{Win\ Rate\ (\%)}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find pipeline value, use open opportunities $\times$ average deal size in dollars.
+\item To find expected revenue, use pipeline value $\times$ win rate as a percent $\div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS trial conversion calculator for trial revenue and conversion}
+This calculation works out trial conversion. Inputs: free trial signups per month, trial to paid conversions, plan price in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{conversion\ rate} = \frac{\text{Trial-to-Paid\ Conversions}}{\text{Free\ Trial\ Signups/Month}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ revenue} = \text{Trial-to-Paid\ Conversions} \times \text{Plan\ Price\ (\$/mo)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual\ revenue} = \text{monthly\ revenue} \times 12\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ per\ trial} = \frac{\text{monthly\ revenue}}{\text{Free\ Trial\ Signups/Month}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find conversion rate, use trial to paid conversions $\div$ free trial signups per month $\times 100$.
+\item To find monthly revenue, use trial to paid conversions $\times$ plan price in dollars per month.
+\item To find annual revenue, use monthly revenue $\times 12$.
+\item To find revenue per trial, use monthly revenue $\div$ free trial signups per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS trial-to-paid conversion calculator}
+This calculation works out trial-to- conversion. Inputs: trial signups per month, trial to paid conversion as a percent, paid plan price in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{paid} = \text{Trial\ Signups/Month} \times \frac{\text{Trial-to-Paid\ Conversion\ (\%)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue} = \text{paid} \times \text{Paid\ Plan\ Price\ (\$/mo)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find paid, use trial signups per month $\times$ trial to paid conversion as a percent $\div 100$.
+\item To find revenue, use paid $\times$ paid plan price in dollars per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Unit economics calculator}
+This calculation works out unit economics. Inputs: monthly revenue in dollars, monthly costs in dollars, number of customers.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{profit} = \frac{\begin{gathered}\text{Monthly\ Revenue\ (\$)} - \text{Monthly\ Costs\ (\$)}\end{gathered}}{\text{Number\ of\ Customers}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{margin} = \frac{\begin{gathered}\text{Monthly\ Revenue\ (\$)} -\text{Monthly\ Costs\ (\$)}\end{gathered}}{\text{Monthly\ Revenue\ (\$)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find profit, use $($monthly revenue in dollars $-$ monthly costs in dollars$) \div$ number of customers.
+\item To find margin, use $($monthly revenue in dollars $-$ monthly costs in dollars$) \div$ monthly revenue in dollars $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Growth, acquisition, and conversion}
+
+\subsection*{A/B test results tracker}
+This calculation gives a rate. Inputs: a visitors, a conversions, b visitors, b conversions.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{a\ rate} = \frac{\text{Conversions}}{\text{Visitors}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{b\ rate} = \frac{\text{Conversions}}{\text{Visitors}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{improvement} = \frac{\text{b\ rate} - \text{a\ rate}}{\text{a\ rate}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{min\ sample} = \min\bigl(\text{Visitors}, \text{Visitors}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{is\ significant} = \text{min\ sample} \ge 100 \land \bigl|\text{improvement}\bigr| \ge 10\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find a rate, use conversions $\div$ visitors $\times 100$.
+\item To find b rate, use conversions $\div$ visitors $\times 100$.
+\item To find improvement, use $($b rate $-$ a rate$) \div$ a rate $\times 100$.
+\item To find min sample, use $\min($visitors, visitors$)$.
+\item To find is significant, use min sample $\geq 100$ and $|$improvement$| \geq 10$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS bounce rate calculator}
+This calculation works out bounce rate. Inputs: total visitors, visitors who left without action.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Visitors\ Who\ Left\ Without\ Action}}{\text{Total\ Visitors}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use visitors who left without action $\div$ total visitors $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS freemium conversion calculator for conversion rate}
+This calculation works out freemium conversion. Inputs: free users at start, users who converted to paid.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Users\ Who\ Converted\ to\ Paid}}{\text{Free\ Users\ at\ Start}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use users who converted to paid $\div$ free users at start $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS lead conversion calculator}
+This calculation works out lead conversion. Inputs: total leads, mqls qualified, sqls sales qualified, closed won.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{conversion} = \frac{\text{Closed\ Won}}{\text{Total\ Leads}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{mql\ rate} = \frac{\text{MQLs\ (Qualified)}}{\text{Total\ Leads}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{sql\ rate} = \frac{\text{SQLs\ (Sales\ Qualified)}}{\text{MQLs\ (Qualified)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{close\ rate} = \frac{\text{Closed\ Won}}{\text{SQLs\ (Sales\ Qualified)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find conversion, use closed won $\div$ total leads $\times 100$.
+\item To find MQL rate, use mqls qualified $\div$ total leads $\times 100$.
+\item To find SQL rate, use sqls sales qualified $\div$ mqls qualified $\times 100$.
+\item To find close rate, use closed won $\div$ sqls sales qualified $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS lead velocity calculator}
+This calculation works out lead velocity. Inputs: leads this month, leads last month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{velocity} = \frac{\begin{gathered}\text{Leads\ This\ Month} - \text{Leads\ Last\ Month}\end{gathered}}{\text{Leads\ Last\ Month}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find velocity, use $($leads this month $-$ leads last month$) \div$ leads last month $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS referral program calculator}
+This calculation works out referral program. Inputs: current users, referral rate as a percent, average referrals per user, conversion rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{k} = \text{Referral\ Rate\ (\%)} \times \text{Avg\ Referrals\ per\ User} \times \text{Conversion\ Rate\ (\%)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{new\ users} = \operatorname{round}\bigl(\text{Current\ Users} \times \text{k}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find k, use referral rate as a percent $\times$ average referrals per user $\times$ conversion rate as a percent.
+\item To find new users, use $\operatorname{round}($current users $\times$ k$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS rule of 40 calculator}
+This calculation works out rule of 40. Inputs: yo y growth rate as a percent, profit margin as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{score} = \text{YoY\ Growth\ Rate\ (\%)} + \text{Profit\ Margin\ (\%)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find score, use yo y growth rate as a percent $+$ profit margin as a percent.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS trial conversion calculator for trial-to-paid conversion rate}
+This calculation works out trial conversion. Inputs: trial users, users who converted to paid.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Users\ Who\ Converted\ to\ Paid}}{\text{Trial\ Users}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use users who converted to paid $\div$ trial users $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS viral coefficient calculator for invitation and acceptance rates}
+This calculation works out viral coefficient. Inputs: current users, monthly invites sent, invites accepted, referral signups.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{k\ factor} = \frac{\text{Referral\ Signups}}{\text{Current\ Users}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{invite\ rate} = \frac{\text{Monthly\ Invites\ Sent}}{\text{Current\ Users}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{accept\ rate} = \frac{\text{Invites\ Accepted}}{\text{Monthly\ Invites\ Sent}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find k factor, use referral signups $\div$ current users.
+\item To find invite rate, use monthly invites sent $\div$ current users $\times 100$.
+\item To find accept rate, use invites accepted $\div$ monthly invites sent $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS viral coefficient calculator for coefficient from invitations}
+This calculation works out viral coefficient. Inputs: average invitations per user, acceptance rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{k} = \text{Average\ Invitations\ Per\ User} \times \frac{\text{Acceptance\ Rate\ (\%)}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find k, use average invitations per user $\times$ acceptance rate as a percent $\div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Pricing, packaging, and monetization}
+
+\subsection*{SaaS chargeback rate calculator for chargeback rate}
+This calculation works out chargeback rate. Inputs: total transactions, chargebacks.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Chargebacks}}{\text{Total\ Transactions}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use chargebacks $\div$ total transactions $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS failed payment rate calculator for failed payment rate}
+This calculation works out failed payment rate. Inputs: total payment attempts, failed payments.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Failed\ Payments}}{\text{Total\ Payment\ Attempts}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use failed payments $\div$ total payment attempts $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS payment retry success calculator for retry success rate}
+This calculation works out payment retry success. Inputs: failed payments retried, payments succeeded on retry.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Payments\ Succeeded\ on\ Retry}}{\text{Failed\ Payments\ Retried}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use payments succeeded on retry $\div$ failed payments retried $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS payment success rate calculator for payment success rate}
+This calculation works out payment success rate. Inputs: total payment attempts, successful payments.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Successful\ Payments}}{\text{Total\ Payment\ Attempts}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use successful payments $\div$ total payment attempts $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS refund rate calculator for refund rate}
+This calculation works out refund rate. Inputs: total transactions, refunded transactions.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Refunded\ Transactions}}{\text{Total\ Transactions}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use refunded transactions $\div$ total transactions $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS API rate limit calculator}
+This calculation works out API rate limit. Inputs: active users, actions per user per hour, API calls per action, rate limit requests per minute.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{RPM} = \operatorname{round}\bigl(\frac{\begin{gathered}\text{Active\ Users} \times \text{Actions\ per\ User\ /\ Hour} \times \text{API\ Calls\ per\ Action}\end{gathered}}{60}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{pct} = \frac{\text{RPM}}{\text{Rate\ Limit\ (requests\ /\ minute)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find RPM, use $\operatorname{round}($active users $\times$ actions per user per hour $\times$ API calls per action $\div 60)$.
+\item To find percent, use RPM $\div$ rate limit requests per minute $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Competitive analysis calculator}
+This calculation works out competitive analysis. Inputs: your feature score from one to ten, competitor feature score from one to ten, your pricing score from one to ten, competitor pricing score from one to ten.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{your\ score} = \frac{\begin{gathered}\text{Your\ Feature\ Score\ (1-10)} + \text{Your\ Pricing\ Score\ (1-10)}\end{gathered}}{20} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{comp\ score} = \frac{\begin{gathered}\text{Competitor\ Feature\ Score\ (1-10)} +\text{Competitor\ Pricing\ Score\ (1-10)}\end{gathered}}{20} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find your score, use $($your feature score from one to ten $+$ your pricing score from one to ten$) \div 20 \times 100$.
+\item To find comp score, use $($competitor feature score from one to ten $+$ competitor pricing score from one to ten$) \div 20 \times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS pricing tier generator}
+This calculation gives multiplier. Inputs: base cost per user in dollars, target margin as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{multiplier} = \frac{1}{1 - \frac{\text{Target\ Margin\ (\%)}}{100}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{starter\ price} = \bigl\lceil \text{Base\ Cost\ per\ User\ (\$)} \times \text{multiplier} \times 2\bigr\rceil\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{pro\ price} = \bigl\lceil \text{Base\ Cost\ per\ User\ (\$)} \times \text{multiplier} \times 4\bigr\rceil\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{enterprise\ price} = \bigl\lceil \text{Base\ Cost\ per\ User\ (\$)} \times \text{multiplier} \times 8\bigr\rceil\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find multiplier, use $1 \div (1 -$ target margin as a percent $\div 100)$.
+\item To find starter price, use $\lceil$base cost per user in dollars $\times$ multiplier $\times 2\rceil$.
+\item To find pro price, use $\lceil$base cost per user in dollars $\times$ multiplier $\times 4\rceil$.
+\item To find enterprise price, use $\lceil$base cost per user in dollars $\times$ multiplier $\times 8\rceil$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS chargeback rate calculator for chargeback losses and recovery}
+This calculation works out chargeback rate. Inputs: monthly transactions, chargebacks this month, average transaction value in dollars, dispute win rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{chargeback\ rate} = \frac{\text{Chargebacks\ This\ Month}}{\text{Monthly\ Transactions}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ loss} = \text{Chargebacks\ This\ Month} \times \text{Avg\ Transaction\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual\ loss} = \text{monthly\ loss} \times 12\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{recovered} = \text{monthly\ loss} \times \frac{\text{Dispute\ Win\ Rate\ (\%)}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find chargeback rate, use chargebacks this month $\div$ monthly transactions $\times 100$.
+\item To find monthly loss, use chargebacks this month $\times$ average transaction value in dollars.
+\item To find annual loss, use monthly loss $\times 12$.
+\item To find recovered, use monthly loss $\times$ dispute win rate as a percent $\div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS failed payment rate calculator for payment failures and revenue at risk}
+This calculation works out failed payment rate. Inputs: monthly transactions, failed payments, average payment value in dollars, current recovery rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{failure\ rate} = \frac{\text{Failed\ Payments}}{\text{Monthly\ Transactions}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ at\ risk} = \text{Failed\ Payments} \times \text{Avg\ Payment\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{current\ recovered} = \text{monthly\ at\ risk} \times \frac{\text{Current\ Recovery\ Rate\ (\%)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{potential} = \text{monthly\ at\ risk} \times 0.6 - \text{current\ recovered}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find failure rate, use failed payments $\div$ monthly transactions $\times 100$.
+\item To find monthly at risk, use failed payments $\times$ average payment value in dollars.
+\item To find current recovered, use monthly at risk $\times$ current recovery rate as a percent $\div 100$.
+\item To find potential, use monthly at risk $\times 0.6 -$ current recovered.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS payment retry success calculator for recovery and revenue impact}
+This calculation works out payment retry success. Inputs: failed payments per month, average payment value in dollars, retry success rate as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{recovered} = \operatorname{round}\bigl(\text{Failed\ Payments/Month} \times \frac{\text{Retry\ Success\ Rate\ (\%)}}{100}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ recovered} = \text{recovered} \times \text{Avg\ Payment\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{revenue\ lost} = (\text{Failed\ Payments/Month} - \text{recovered}) \times \text{Avg\ Payment\ Value\ (\$)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{potential} = \text{revenue\ lost} \times 0.6\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find recovered, use $\operatorname{round}($failed payments per month $\times$ retry success rate as a percent $\div 100)$.
+\item To find revenue recovered, use recovered $\times$ average payment value in dollars.
+\item To find revenue lost, use $($failed payments per month $-$ recovered$) \times$ average payment value in dollars.
+\item To find potential, use revenue lost $\times 0.6$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS refund rate calculator for refund losses and annual impact}
+This calculation works out refund rate. Inputs: total customers, refunds this month, average plan price in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{refund\ rate} = \frac{\text{Refunds\ This\ Month}}{\text{Total\ Customers}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{monthly\ loss} = \text{Refunds\ This\ Month} \times \text{Average\ Plan\ Price\ (\$/mo)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual\ loss} = \text{monthly\ loss} \times 12\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{preventable} = \text{annual\ loss} \times 0.5\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find refund rate, use refunds this month $\div$ total customers $\times 100$.
+\item To find monthly loss, use refunds this month $\times$ average plan price in dollars per month.
+\item To find annual loss, use monthly loss $\times 12$.
+\item To find preventable, use annual loss $\times 0.5$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Retention, churn, and customer success}
+
+\subsection*{SaaS time to value calculator}
+This calculation works out time to value. Inputs: setup time minutes, first action time minutes, value realization time minutes.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ttv} = \text{Setup\ Time\ (minutes)} +\text{First\ Action\ Time\ (minutes)} +\text{Value\ Realization\ Time\ (minutes)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find TTV, use setup time minutes $+$ first action time minutes $+$ value realization time minutes.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS activation rate calculator for activation rate}
+This calculation works out activation rate. Inputs: total signups, activated users completed key action.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Activated\ Users\ (completed\ key\ action)}}{\text{Total\ Signups}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use activated users completed key action $\div$ total signups $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS churn rate calculator}
+This calculation works out churn rate. Inputs: customers at start of month, customers churned this month, new customers this month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{monthly\ churn} = \frac{\text{Customers\ Churned\ This\ Month}}{\text{Customers\ at\ Start\ of\ Month}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{annual\ churn} = 1 - {1 - \frac{\text{monthly\ churn}}{100}}^{12} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{end} = \text{Customers\ at\ Start\ of\ Month} -\text{Customers\ Churned\ This\ Month} +\text{New\ Customers\ This\ Month}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find monthly churn, use customers churned this month $\div$ customers at start of month $\times 100$.
+\item To find annual churn, use $1 - (1 -$ monthly churn $\div 100)^{12} \times 100$.
+\item To find end, use customers at start of month $-$ customers churned this month $+$ new customers this month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS cohort retention calculator for retention at months 1, 3, and 6}
+This calculation works out cohort retention. Inputs: cohort size, month one retained, month three retained, month six retained.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{retention1} = \frac{\text{Month\ 1\ Retained}}{\text{Cohort\ Size}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{retention3} = \frac{\text{Month\ 3\ Retained}}{\text{Cohort\ Size}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{retention6} = \frac{\text{Month\ 6\ Retained}}{\text{Cohort\ Size}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find retention1, use month one retained $\div$ cohort size $\times 100$.
+\item To find retention3, use month three retained $\div$ cohort size $\times 100$.
+\item To find retention6, use month six retained $\div$ cohort size $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS cohort retention calculator for retention over a selected period}
+This calculation works out cohort retention. Inputs: users in cohort at start, users retained after period.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Users\ Retained\ After\ Period}}{\text{Users\ in\ Cohort\ (at\ start)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use users retained after period $\div$ users in cohort at start $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer satisfaction score calculator}
+This calculation works out CSAT. Inputs: satisfied responses from four to five, neutral responses three, dissatisfied from one to two, total responses.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{CSAT} =\begin{cases}\frac{\text{Satisfied\ Responses\ (4-5)}}{\text{Total\ Responses}} \times 100 & \text{if }\text{Total\ Responses} > 0\\\text{N/A} & \text{otherwise}\end{cases}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{sat\ pct} =\begin{cases}\frac{\text{Satisfied\ Responses\ (4-5)}}{\text{Total\ Responses}} \times 100 & \text{if }\text{Total\ Responses} > 0\\0 & \text{otherwise}\end{cases}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{neu\ pct} =\begin{cases}\frac{\text{Neutral\ Responses\ (3)}}{\text{Total\ Responses}} \times 100 & \text{if }\text{Total\ Responses} > 0\\0 & \text{otherwise}\end{cases}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{dis\ pct} =\begin{cases}\frac{\text{Dissatisfied\ (1-2)}}{\text{Total\ Responses}} \times 100 & \text{if }\text{Total\ Responses} > 0\\0 & \text{otherwise}\end{cases}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item If total responses $> 0$, use CSAT $=$ satisfied responses from four to five $\div$ total responses $\times 100$; otherwise, use not applicable.
+\item If total responses $> 0$, use sat percent $=$ satisfied responses from four to five $\div$ total responses $\times 100$; otherwise, use $0$.
+\item If total responses $> 0$, use neu percent $=$ neutral responses three $\div$ total responses $\times 100$; otherwise, use $0$.
+\item If total responses $> 0$, use dis percent $=$ dissatisfied from one to two $\div$ total responses $\times 100$; otherwise, use $0$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer effort score calculator}
+This calculation works out customer effort score. Inputs: total survey responses, low effort from one to two, high effort from four to five.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{low\ pct} = \frac{\text{Low\ Effort\ (1-2)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{high\ pct} = \frac{\text{High\ Effort\ (4-5)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find low percent, use low effort from one to two $\div$ total survey responses $\times 100$.
+\item To find high percent, use high effort from four to five $\div$ total survey responses $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer health score calculator for engagement and satisfaction inputs}
+This calculation works out customer health score. Inputs: login frequency days per week, feature usage as a percent, support tickets per month, NPS score.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{engagement} = \min\bigl(50, \text{Login\ Frequency\ (days/week)} \times 8 +\text{Feature\ Usage\ (\%)} \times 0.5\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{satisfaction} = \min\bigl(40, \frac{\text{NPS\ Score} + 100}{5}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{friction} = \max\bigl(0, \text{Support\ Tickets\ (monthly)} \times 5\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{health} = \max\bigl(0, \text{engagement} + \text{satisfaction} - \text{friction}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find engagement, use $\min(50$, login frequency days per week $\times 8 +$ feature usage as a percent $\times 0.5)$.
+\item To find satisfaction, use $\min(40, ($NPS score $+ 100) \div 5)$.
+\item To find friction, use $\max(0$, support tickets per month $\times 5)$.
+\item To find health, use $\max(0$, engagement $+$ satisfaction $-$ friction$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer health score calculator for usage, activity, and support inputs}
+This calculation works out customer health score. Inputs: login frequency days per week, zero to seven, feature usage percent of features used, zero to one hundred, days since last activity from zero to ninety, support tickets from zero to ten.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{login\ score} = \frac{\text{Login\ Frequency\ (days/week,\ 0-7)}}{7} \times 25\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{feature\ score} = \frac{\text{Feature\ Usage\ (\%\ of\ features\ used,\ 0-100)}}{100} \times 30\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{activity\ score} = \max\bigl(0, 1 - \frac{\text{Days\ Since\ Last\ Activity\ (0-90)}}{30}\bigr) \times 25\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ticket\ score} = \max\bigl(0, 1 - \frac{\text{Support\ Tickets\ (0-10)}}{5}\bigr) \times 20\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{total} = \text{login\ score} + \text{feature\ score} + \text{activity\ score} + \text{ticket\ score}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find login score, use login frequency days per week, zero to seven $\div 7 \times 25$.
+\item To find feature score, use feature usage percent of features used, zero to one hundred $\div 100 \times 30$.
+\item To find activity score, use $\max(0, 1 -$ days since last activity from zero to ninety $\div 30) \times 25$.
+\item To find ticket score, use $\max(0, 1 -$ support tickets from zero to ten $\div 5) \times 20$.
+\item To find total, use login score $+$ feature score $+$ activity score $+$ ticket score.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Customer health score calculator}
+This calculation works out customer health score. Inputs: login frequency days per week, feature usage percent of features, support tickets last thirty days, NPS score from zero to ten.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{login\ score} = \min\bigl(\frac{\text{Login\ Frequency\ (days/week)}}{7} \times 25, 25\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{feature\ score} = \min\bigl(\frac{\text{Feature\ Usage\ (\%\ of\ features)}}{100} \times 25, 25\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ticket\ score} = \max\bigl(25 - \text{Support\ Tickets\ (last\ 30\ days)} \times 5, 0\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{nps\ score} = \min\bigl(\frac{\text{NPS\ Score\ (0-10)}}{10} \times 25, 25\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{total\ score} = \operatorname{round}\bigl(\text{login\ score} +\text{feature\ score} +\text{ticket\ score} +\text{nps\ score}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find login score, use $\min($login frequency days per week $\div 7 \times 25, 25)$.
+\item To find feature score, use $\min($feature usage percent of features $\div 100 \times 25, 25)$.
+\item To find ticket score, use $\max(25 -$ support tickets last thirty days $\times 5, 0)$.
+\item To find NPS score, use $\min($NPS score from zero to ten $\div 10 \times 25, 25)$.
+\item To find total score, use $\operatorname{round}($login score $+$ feature score $+$ ticket score $+$ NPS score$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer satisfaction calculator}
+This calculation works out customer satisfaction. Inputs: total survey responses, satisfied four to five stars, neutral three stars, dissatisfied one to two stars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{CSAT} = \frac{\text{Satisfied\ (4-5\ stars)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{satisfaction\ rate} = \frac{\text{Satisfied\ (4-5\ stars)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{dissatisfaction\ rate} = \frac{\text{Dissatisfied\ (1-2\ stars)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{neutral\ rate} = \frac{\text{Neutral\ (3\ stars)}}{\text{Total\ Survey\ Responses}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find CSAT, use satisfied four to five stars $\div$ total survey responses $\times 100$.
+\item To find satisfaction rate, use satisfied four to five stars $\div$ total survey responses $\times 100$.
+\item To find dissatisfaction rate, use dissatisfied one to two stars $\div$ total survey responses $\times 100$.
+\item To find neutral rate, use neutral three stars $\div$ total survey responses $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS dunning recovery rate calculator for recovery rate}
+This calculation works out dunning recovery rate. Inputs: failed payments, payments recovered via dunning.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Payments\ Recovered\ via\ Dunning}}{\text{Failed\ Payments}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use payments recovered via dunning $\div$ failed payments $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS logo churn calculator for customer churn rate}
+This calculation works out logo churn. Inputs: customers at start of period, customers churned.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Customers\ Churned}}{\text{Customers\ at\ Start\ of\ Period}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use customers churned $\div$ customers at start of period $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS NPS calculator for NPS and response shares}
+This calculation works out NPS. Inputs: total responses, promoters from nine to ten, passives from seven to eight, detractors from zero to six.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{NPS} = \frac{\begin{gathered}\text{Promoters\ (9-10)} - \text{Detractors\ (0-6)}\end{gathered}}{\text{Total\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{promoter\ pct} = \frac{\text{Promoters\ (9-10)}}{\text{Total\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{detractor\ pct} = \frac{\text{Detractors\ (0-6)}}{\text{Total\ Responses}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{passive\ pct} = \frac{\text{Passives\ (7-8)}}{\text{Total\ Responses}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find NPS, use $($promoters from nine to ten $-$ detractors from zero to six$) \div$ total responses $\times 100$.
+\item To find promoter percent, use promoters from nine to ten $\div$ total responses $\times 100$.
+\item To find detractor percent, use detractors from zero to six $\div$ total responses $\times 100$.
+\item To find passive percent, use passives from seven to eight $\div$ total responses $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS onboarding completion calculator}
+This calculation works out onboarding completion. Inputs: trial signups, step one complete, step two complete, fully activated.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{completion} = \frac{\text{Fully\ Activated}}{\text{Trial\ Signups}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{step1\ rate} = \frac{\text{Step\ 1\ Complete}}{\text{Trial\ Signups}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{step2\ rate} = \frac{\text{Step\ 2\ Complete}}{\text{Step\ 1\ Complete}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{activation\ rate} = \frac{\text{Fully\ Activated}}{\text{Step\ 2\ Complete}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find completion, use fully activated $\div$ trial signups $\times 100$.
+\item To find step1 rate, use step one complete $\div$ trial signups $\times 100$.
+\item To find step2 rate, use step two complete $\div$ step one complete $\times 100$.
+\item To find activation rate, use fully activated $\div$ step two complete $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS quick ratio calculator}
+This calculation works out quick ratio. Inputs: new customers from last month, churned customers from last month, upgraded customers from last month, downgraded customers from last month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{gained} = \text{New\ Customers\ (last\ month)} + \text{Upgraded\ Customers\ (last\ month)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{lost} = \text{Churned\ Customers\ (last\ month)} + \text{Downgraded\ Customers\ (last\ month)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{ratio} =\begin{cases}\frac{\text{gained}}{\text{lost}} & \text{if }\text{lost} > 0\\\text{gained} & \text{otherwise}\end{cases}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find gained, use new customers from last month $+$ upgraded customers from last month.
+\item To find lost, use churned customers from last month $+$ downgraded customers from last month.
+\item If lost $> 0$, use ratio $=$ gained $\div$ lost; otherwise, use gained.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS sales funnel calculator}
+This calculation works out sales funnel. Inputs: website visitors, trial signups, activated trials, paid conversions.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{conversion} = \frac{\text{Paid\ Conversions}}{\text{Website\ Visitors}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{trial\ rate} = \frac{\text{Trial\ Signups}}{\text{Website\ Visitors}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{activation\ rate} = \frac{\text{Activated\ Trials}}{\text{Trial\ Signups}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{paid\ rate} = \frac{\text{Paid\ Conversions}}{\text{Activated\ Trials}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find conversion, use paid conversions $\div$ website visitors $\times 100$.
+\item To find trial rate, use trial signups $\div$ website visitors $\times 100$.
+\item To find activation rate, use activated trials $\div$ trial signups $\times 100$.
+\item To find paid rate, use paid conversions $\div$ activated trials $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS customer support response time calculator}
+This calculation works out support response time. Inputs: support tickets per day, target response time hours, average handle time minutes, support agents.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{total\ minutes\ per\ day} = \text{Support\ Tickets/Day} \times \text{Avg\ Handle\ Time\ (minutes)}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{available\ minutes\ per\ day} = \text{Support\ Agents} \times 8 \times 60\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{capacity} = \frac{\text{total\ minutes\ per\ day}}{\text{available\ minutes\ per\ day}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{sla\ achievement} = \max\bigl(100 - \frac{\text{capacity}}{2}, 20\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{agents\ needed} = \bigl\lceil \frac{\text{total\ minutes\ per\ day}}{8 \times 60}\bigr\rceil\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{CSAT} = \min\bigl(95, 100 - \text{Target\ Response\ Time\ (hours)} - 1 \times 5\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find total minutes per day, use support tickets per day $\times$ average handle time minutes.
+\item To find available minutes per day, use support agents $\times 8 \times 60$.
+\item To find capacity, use total minutes per day $\div$ available minutes per day $\times 100$.
+\item To find sla achievement, use $\max(100 -$ capacity $\div 2, 20)$.
+\item To find agents needed, use $\lceil$total minutes per day $\div (8 \times 60)\rceil$.
+\item To find CSAT, use $\min(95, 100 -$ target response time hours $- 1 \times 5)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS time to first value calculator for activation rate}
+This calculation works out time to first value. Inputs: trial signups, activated users.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{activation\ rate} = \frac{\text{Activated\ Users}}{\text{Trial\ Signups}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find activation rate, use activated users $\div$ trial signups $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS time to first value calculator for elapsed time to first value}
+This calculation works out time to first value. Inputs: sign-up date, first value date first meaningful action.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{diff} = \frac{\text{first\ value} - \text{signup}}{1000 \times 60 \times 60 \times 24}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find diff, use $($first value date first meaningful action $-$ sign-up date$) \div (1000 \times 60 \times 60 \times 24)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Finance, fundraising, and planning}
+
+\subsection*{Founder equity calculator}
+This calculation works out founder equity. Inputs: founder equity as a percent, seed round dilution as a percent, series a dilution as a percent, option pool as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{post\ seed} = \text{Founder\ Equity\ (\%)} \times \bigl(1 - \frac{\text{Seed\ Round\ Dilution\ (\%)}}{100}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{post\ series\ a} = \text{post\ seed} \times \bigl(1 - \frac{\text{Series\ A\ Dilution\ (\%)}}{100}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{final\ stake} = \text{post\ series\ a} \times \bigl(1 - \frac{\text{Option\ Pool\ (\%)}}{100}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find post seed, use founder equity as a percent $\times (1 -$ seed round dilution as a percent $\div 100)$.
+\item To find post series a, use post seed $\times (1 -$ series a dilution as a percent $\div 100)$.
+\item To find final stake, use post series a $\times (1 -$ option pool as a percent $\div 100)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Product, strategy, and operations}
+
+\subsection*{SaaS session duration calculator}
+This calculation works out session duration. Inputs: total session time minutes, number of sessions.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{duration} = \frac{\text{Total\ Session\ Time\ (minutes)}}{\text{Number\ of\ Sessions}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find duration, use total session time minutes $\div$ number of sessions.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS dau/mau ratio calculator}
+This calculation works out dau/mau ratio. Inputs: daily active users DAU, monthly active users mau.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{ratio} = \frac{\text{Daily\ Active\ Users\ (DAU)}}{\text{Monthly\ Active\ Users\ (MAU)}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find ratio, use daily active users DAU $\div$ monthly active users mau $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS error rate calculator}
+This calculation works out error rate. Inputs: failed requests, total requests.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Failed\ Requests}}{\text{Total\ Requests}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use failed requests $\div$ total requests $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS feature adoption calculator for users not yet using the feature}
+This calculation works out feature adoption. Inputs: total active users, users who used feature as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{not\ using} = \text{Total\ Active\ Users} \times \frac{100 - \text{Users\ Who\ Used\ Feature\ (\%)}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find not using, use total active users $\times (100 -$ users who used feature as a percent$) \div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS feature adoption calculator for feature adoption rate}
+This calculation works out feature adoption. Inputs: total users, users who used feature.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rate} = \frac{\text{Users\ Who\ Used\ Feature}}{\text{Total\ Users}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rate, use users who used feature $\div$ total users $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS feature prioritization matrix}
+This calculation gives rice. Inputs: impact from one to ten, effort one to ten, ten means hard, confidence as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rice} = \frac{\begin{gathered}\text{Impact\ (1-10)} \times \text{Confidence\ (\%)}\end{gathered}}{\text{Effort\ (1-10,\ 10=hard)}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rice, use impact from one to ten $\times$ confidence as a percent $\div$ effort one to ten, ten means hard.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{Feature request template}
+This calculation gives rice. Inputs: impact from one to ten, effort from one to ten.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{rice} = \operatorname{round}\bigl(\frac{100 \times \text{Impact\ (1-10)} \times 0.8}{\text{Effort\ (1-10)}}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find rice, use $\operatorname{round}(100 \times$ impact from one to ten $\times 0.8 \div$ effort from one to ten$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS feature velocity calculator}
+This calculation works out feature velocity. Inputs: features shipped last thirty days, development team size.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{velocity} = \frac{\text{Features\ Shipped\ (last\ 30\ days)}}{\text{Development\ Team\ Size}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find velocity, use features shipped last thirty days $\div$ development team size.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS product usage calculator}
+This calculation works out product usage. Inputs: total users, daily active users, core feature users, power users with five or more features.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{dau\ rate} = \frac{\text{Daily\ Active\ Users}}{\text{Total\ Users}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{feature\ adoption} = \frac{\text{Core\ Feature\ Users}}{\text{Total\ Users}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{power\ rate} = \frac{\text{Power\ Users\ (5+\ features)}}{\text{Total\ Users}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{engagement} = \min\bigl(100, \text{dau\ rate} \times 1.5 +\text{feature\ adoption} \times 0.5 +\text{power\ rate} \times 2\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find DAU rate, use daily active users $\div$ total users $\times 100$.
+\item To find feature adoption, use core feature users $\div$ total users $\times 100$.
+\item To find power rate, use power users with five or more features $\div$ total users $\times 100$.
+\item To find engagement, use $\min(100$, DAU rate $\times 1.5 +$ feature adoption $\times 0.5 +$ power rate $\times 2)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Engineering, infrastructure, and security}
+
+\subsection*{SaaS API uptime calculator}
+This calculation works out API uptime. Inputs: total downtime minutes per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{minutes\ in\ month} = 30 \times 24 \times 60\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{uptime} = \frac{\begin{gathered}\text{minutes\ in\ month} -\text{Total\ Downtime\ (minutes/month)}\end{gathered}}{\text{minutes\ in\ month}} \times 100\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find minutes in month, use $30 \times 24 \times 60$.
+\item To find uptime, use $($minutes in month $-$ total downtime minutes per month$) \div$ minutes in month $\times 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS infrastructure cost calculator}
+This calculation works out infrastructure cost. Inputs: server instances, cost per server in dollars per month, database cost in dollars per month, cdn per bandwidth in dollars per month, other services in dollars per month.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{total} = \text{Server\ Instances} \times \text{Cost\ Per\ Server\ (\$/mo)} +\text{Database\ Cost\ (\$/mo)} +\text{CDN\ /\ Bandwidth\ (\$/mo)} +\text{Other\ Services\ (\$/mo)}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find total, use server instances $\times$ cost per server in dollars per month $+$ database cost in dollars per month $+$ cdn per bandwidth in dollars per month $+$ other services in dollars per month.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS sales quota attainment calculator}
+This calculation works out sales quota attainment. Inputs: quarterly quota in dollars, closed won in dollars, commission rate as a percent, accelerator threshold as a percent.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{attainment} = \frac{\text{Closed\ Won\ (\$)}}{\text{Quarterly\ Quota\ (\$)}} \times 100\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{gap} = \max\bigl(0, \text{Quarterly\ Quota\ (\$)} - \text{Closed\ Won\ (\$)}\bigr)\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{base\ amount} = \text{Quarterly\ Quota\ (\$)} \times \frac{\text{Accelerator\ Threshold\ (\%)}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{accel\ amount} = \text{Closed\ Won\ (\$)} - \text{base\ amount}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{commission\ earned} = \frac{\begin{gathered}\text{base\ amount} \times \text{Commission\ Rate\ (\%)}\end{gathered}}{100} +\frac{\begin{gathered}\text{accel\ amount} \times \text{Commission\ Rate\ (\%)} \times 2\end{gathered}}{100}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{commission\ earned} = \frac{\begin{gathered}\text{Closed\ Won\ (\$)} \times \text{Commission\ Rate\ (\%)}\end{gathered}}{100}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find attainment, use closed won in dollars $\div$ quarterly quota in dollars $\times 100$.
+\item To find gap, use $\max(0$, quarterly quota in dollars $-$ closed won in dollars$)$.
+\item To find base amount, use quarterly quota in dollars $\times$ accelerator threshold as a percent $\div 100$.
+\item To find accel amount, use closed won in dollars $-$ base amount.
+\item To find commission earned, use base amount $\times$ commission rate as a percent $\div 100 +$ accel amount $\times$ commission rate as a percent $\times 2 \div 100$.
+\item To find commission earned, use closed won in dollars $\times$ commission rate as a percent $\div 100$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS response time calculator}
+This calculation works out response time. Inputs: total response time ms across all requests, number of requests.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{response} = \frac{\text{Total\ Response\ Time\ (ms\ across\ all\ requests)}}{\text{Number\ of\ Requests}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find response, use total response time ms across all requests $\div$ number of requests.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS ticket resolution calculator}
+This calculation works out ticket resolution. Inputs: total resolution time hours, number of tickets resolved.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{time} = \frac{\text{Total\ Resolution\ Time\ (hours)}}{\text{Number\ of\ Tickets\ Resolved}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find time, use total resolution time hours $\div$ number of tickets resolved.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Research, feedback, and customer discovery}
+
+\subsection*{SaaS pipeline coverage calculator}
+This calculation works out pipeline coverage. Inputs: quarterly quota in dollars, pipeline value in dollars, weighted pipeline in dollars.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{coverage} = \frac{\text{Pipeline\ Value\ (\$)}}{\text{Quarterly\ Quota\ (\$)}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{weighted\ coverage} = \frac{\text{Weighted\ Pipeline\ (\$)}}{\text{Quarterly\ Quota\ (\$)}}\end{aligned}}
+\DisplayFormula{\begin{aligned}\text{gap} = \max\bigl(0, \text{Quarterly\ Quota\ (\$)} \times 3 - \text{Pipeline\ Value\ (\$)}\bigr)\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find coverage, use pipeline value in dollars $\div$ quarterly quota in dollars.
+\item To find weighted coverage, use weighted pipeline in dollars $\div$ quarterly quota in dollars.
+\item To find gap, use $\max(0$, quarterly quota in dollars $\times 3 -$ pipeline value in dollars$)$.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\section{Templates, messaging, and enablement}
+
+\subsection*{SaaS pipeline velocity calculator}
+This calculation works out pipeline velocity. Inputs: number of opportunities, average deal value in dollars, win rate as a percent, sales cycle days.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{velocity} = \frac{\begin{gathered}\text{Number\ of\ Opportunities} \times \text{Average\ Deal\ Value\ (\$)} \times \frac{\text{Win\ Rate\ (\%)}}{100}\end{gathered}}{\text{Sales\ Cycle\ (days)}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find velocity, use number of opportunities $\times$ average deal value in dollars $\times$ win rate as a percent $\div 100 \div$ sales cycle days.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\subsection*{SaaS support cost calculator}
+This calculation works out support cost. Inputs: total support costs in dollars per month, number of customers.
+
+\textbf{Formula.}
+\DisplayFormula{\begin{aligned}\text{per\ customer} = \frac{\text{Total\ Support\ Costs\ (\$/mo)}}{\text{Number\ of\ Customers}}\end{aligned}}
+
+\textit{Steps.}
+\begin{enumerate}
+\item To find per customer, use total support costs in dollars per month $\div$ number of customers.
+\end{enumerate}
+\noindent{\color{NoteSecondary}\rule{0.12\linewidth}{0.4pt}}\par
+
+\end{document}
